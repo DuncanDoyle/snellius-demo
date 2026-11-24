@@ -85,7 +85,27 @@ kgateway accepts these, and the Gateway still reports `Programmed=True`, but the
 
 ## Not covered
 
-These findings come from the controller itself: `controller-not-ready` (005), `scope-mismatch` (007), `ambiguous-ownership` (009), `process-restarting` (019), `rollout-stuck` (021) and `version-skew` (022). Triggering them means breaking or restarting the kgateway controller, which affects every scenario at once, so no scenario stages them.
+The scenarios stage 9 of Snellius's 26 finding codes. No scenario stages the codes below.
+
+| Code | Finding | Why |
+|---|---|---|
+| 003 | `route-unattached` | Raised only while the controller has not processed an object yet, so it passes within seconds. |
+| 005 | `controller-not-ready` | Needs a broken controller, which affects every scenario at once. |
+| 007 | `scope-mismatch` | Needs a controller whose scope differs from what the UI expects. |
+| 008 | `signal-unavailable` | Concerns the UI's own inputs, such as its RBAC or controller metrics, not the kgateway setup. |
+| 009 | `ambiguous-ownership` | Needs a second controller that claims the same GatewayClass. |
+| 010 | `self-managed-proxy` | Not staged yet. |
+| 011 | `delegated-route-not-attached` | Not staged yet. |
+| 012 | `computed-view-disagrees` | Raised when the UI's own computation and the controller disagree, which no setup causes on purpose. |
+| 015 | `rule-replaced` | Not staged yet. |
+| 018 | `status-not-progressing` | Needs status stuck across the whole install for 5 minutes. |
+| 019 | `process-restarting` | Needs a restarting controller or proxy. Appears only as a side effect when memory runs short (see [Resources](#resources)). |
+| 020 | `probe-failing` | Appears only as a side effect when memory runs short (see [Resources](#resources)). |
+| 021 | `rollout-stuck` | Needs a controller or proxy Deployment past its progress deadline. |
+| 022 | `version-skew` | Needs mismatched controller, proxy or CRD versions across the install. |
+| 024 | `xds-config-withheld` | Depends on timing: a cluster missing from the proxy config at the moment of an update. |
+| 025 | `proxy-config-warming` | Depends on timing: a listener or cluster still loading after 60 s. |
+| 026 | `proxy-disconnected` | Needs proxies cut off from the controller, which affects every scenario at once. |
 
 ## Resources
 
