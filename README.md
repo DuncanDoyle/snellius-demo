@@ -38,7 +38,7 @@ Secure mode only works where you can make the API server trust Keycloak. [docs/a
 | `--issuer-host` | `keycloak.localhost` | Host name or IP in Keycloak's issuer URL, `https://<host>:30443/realms/snellius`. |
 | `--kgateway-version` | latest release | A kgateway release, such as `v2.5.2`. |
 | `--gateway-api-version` | from kgateway's `go.mod` | The Gateway API release whose standard CRDs are installed. |
-| `--snellius-version` | latest release | A Snellius chart version, such as `0.8.2`. |
+| `--snellius-version` | latest release | A Snellius chart version, such as `0.9.3`. |
 | `--ui-port` | `8080` | The local port of the Snellius port-forward. In secure mode it is part of the redirect URL. |
 
 The environment variables `KGATEWAY_VERSION`, `GATEWAY_API_VERSION`, `SNELLIUS_VERSION`, `ISSUER_HOST` and `UI_PORT` set the same values. Running `install.sh` again is safe. It upgrades what is there and keeps the generated passwords.

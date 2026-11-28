@@ -32,31 +32,31 @@ These raise no finding.
 
 | # | Name | What it shows | Expected finding | Verified |
 |---|---|---|---|---|
-| 01 | Basic storefront | One Gateway with HTTP and HTTPS listeners and three simple HTTPRoutes. | None | kgateway v2.5.1, 2026-11-20 |
-| 02 | ListenerSets | One Gateway, plus a ListenerSet and a route in each of two team namespaces. | None | kgateway v2.5.1, 2026-11-20 |
-| 03 | Rich HTTPRoute | Path and header matches, a 90/10 canary split across two Services, and a redirect. | None | kgateway v2.5.1, 2026-11-20 |
-| 04 | Route delegation | A parent route delegates `/shop` to every route in another namespace. | None | kgateway v2.5.1, 2026-11-20 |
-| 05 | Cross-namespace with ReferenceGrant | A route sends traffic to a Service in another namespace, allowed by a ReferenceGrant. | None | kgateway v2.5.1, 2026-11-20 |
-| 06 | Policies | A TrafficPolicy on the Gateway and one on a route, and a BackendConfigPolicy on a Service. | None | kgateway v2.5.1, 2026-11-20 |
-| 07 | Backends | Two kgateway Backends (static hosts) next to a plain Service. | None | kgateway v2.5.1, 2026-11-20 |
-| 08 | Shared route | One HTTPRoute attached to two Gateways. | None | kgateway v2.5.1, 2026-11-20 |
-| 09 | Big Gateway | 70 routes on one Gateway, so the map opens on problems only and lists page. | None | kgateway v2.5.1, 2026-11-20 |
-| 10 | Non-HTTP routes | A TCPRoute and a TLSRoute (TLS passthrough), each on its own listener. | None | kgateway v2.5.1, 2026-11-20 |
-| 19 | Platform and teams | `uc-19-infra` owns a Gateway that accepts routes only from namespaces labelled `platform-access: "true"`. `uc-19-team-a` and `uc-19-team-b` own their HTTPRoutes and a TrafficPolicy each. `uc-19-shared` holds common backends and the ReferenceGrants for both teams. | None | kgateway v2.5.1, 2026-11-20 |
+| 01 | Basic storefront | One Gateway with HTTP and HTTPS listeners and three simple HTTPRoutes. | None | kgateway v2.5.2, Snellius 0.9.3, 2026-11-28 |
+| 02 | ListenerSets | One Gateway, plus a ListenerSet and a route in each of two team namespaces. | None | kgateway v2.5.2, Snellius 0.9.3, 2026-11-28 |
+| 03 | Rich HTTPRoute | Path and header matches, a 90/10 canary split across two Services, and a redirect. | None | kgateway v2.5.2, Snellius 0.9.3, 2026-11-28 |
+| 04 | Route delegation | A parent route delegates `/shop` to every route in another namespace. | None | kgateway v2.5.2, Snellius 0.9.3, 2026-11-28 |
+| 05 | Cross-namespace with ReferenceGrant | A route sends traffic to a Service in another namespace, allowed by a ReferenceGrant. | None | kgateway v2.5.2, Snellius 0.9.3, 2026-11-28 |
+| 06 | Policies | A TrafficPolicy on the Gateway and one on a route, and a BackendConfigPolicy on a Service. | None | kgateway v2.5.2, Snellius 0.9.3, 2026-11-28 |
+| 07 | Backends | Two kgateway Backends (static hosts) next to a plain Service. | None | kgateway v2.5.2, Snellius 0.9.3, 2026-11-28 |
+| 08 | Shared route | One HTTPRoute attached to two Gateways. | None | kgateway v2.5.2, Snellius 0.9.3, 2026-11-28 |
+| 09 | Big Gateway | 70 routes on one Gateway, so the map opens on problems only and lists page. | None | kgateway v2.5.2, Snellius 0.9.3, 2026-11-28 |
+| 10 | Non-HTTP routes | A TCPRoute and a TLSRoute (TLS passthrough), each on its own listener. | None | kgateway v2.5.2, Snellius 0.9.3, 2026-11-28 |
+| 19 | Platform and teams | `uc-19-infra` owns a Gateway that accepts routes only from namespaces labelled `platform-access: "true"`. `uc-19-team-a` and `uc-19-team-b` own their HTTPRoutes and a TrafficPolicy each. `uc-19-shared` holds common backends and the ReferenceGrants for both teams. | None | kgateway v2.5.2, Snellius 0.9.3, 2026-11-28 |
 
 ## One problem each
 
 | # | Name | What goes wrong | Expected finding | Verified |
 |---|---|---|---|---|
-| 11 | Route to a missing Service | A backendRef names a Service that does not exist. | `KGWUI-013` `ref-unresolved`, error, on HTTPRoute `uc-11-missing-service/orders`, within seconds | kgateway v2.5.1, 2026-11-20 |
-| 12 | Cross-namespace without ReferenceGrant | A route sends traffic to a Service in another namespace, and no ReferenceGrant allows it. | `KGWUI-014` `ref-not-permitted`, error, on HTTPRoute `uc-12-frontend/payments`, within seconds | kgateway v2.5.1, 2026-11-20 |
-| 13 | Route to a missing listener | A parentRef names a listener (`sectionName: https`) the Gateway does not have. | `KGWUI-002` `condition-false`, error, reason `NoMatchingParent`, on HTTPRoute `uc-13-missing-listener/login`, within seconds | kgateway v2.5.1, 2026-11-20 |
-| 14 | Listener conflict | A ListenerSet adds a listener with the same port and hostname as the Gateway's. Its second listener is fine. | `KGWUI-017` `listener-conflicted`, error, reason `HostnameConflict`, on ListenerSet `uc-14-listener-conflict/team`, within seconds | kgateway v2.5.1, 2026-11-20 |
-| 15 | Policy target missing | A TrafficPolicy targets an HTTPRoute that does not exist (a typo). | `KGWUI-016` `policy-target-not-found`, error, reason `TargetNotFound`, on TrafficPolicy `uc-15-policy-target/checkout-timeout`, within seconds | kgateway v2.5.1, 2026-11-20 |
-| 16 | Backend scaled to 0 | A route's Service has no ready Pods. | `KGWUI-023` `backend-no-ready-endpoints`, warning after 30 s, on Service `uc-16-scaled-to-zero/search` | kgateway v2.5.1, 2026-11-20 |
-| 17 | Namespace not watched | A route in a namespace kgateway does not watch targets a Gateway. Needs `discoveryNamespaceSelectors`: see below. | `KGWUI-004` `namespace-not-watched`, warning, on HTTPRoute `uc-17-unwatched/reports`, within seconds | kgateway v2.5.1, 2026-11-20 |
-| 18 | Proxy cannot start | The Gateway's GatewayParameters set a proxy image tag that does not exist. | `KGWUI-006` `proxy-not-ready`, error, on Gateway `uc-18-proxy-image/web`, within seconds | kgateway v2.5.1, 2026-11-20 |
-| 20 | Team without access | Builds on 19: a team namespace without the access label attaches a route, and the listener refuses it. | `KGWUI-002` `condition-false`, error, reason `NotAllowedByListeners`, on HTTPRoute `uc-20-team-c/billing`, within seconds | kgateway v2.5.1, 2026-11-20 |
+| 11 | Route to a missing Service | A backendRef names a Service that does not exist. | `KGWUI-013` `ref-unresolved`, error, on HTTPRoute `uc-11-missing-service/orders`, within seconds | kgateway v2.5.2, Snellius 0.9.3, 2026-11-28 |
+| 12 | Cross-namespace without ReferenceGrant | A route sends traffic to a Service in another namespace, and no ReferenceGrant allows it. | `KGWUI-014` `ref-not-permitted`, error, on HTTPRoute `uc-12-frontend/payments`, within seconds | kgateway v2.5.2, Snellius 0.9.3, 2026-11-28 |
+| 13 | Route to a missing listener | A parentRef names a listener (`sectionName: https`) the Gateway does not have. | `KGWUI-002` `condition-false`, error, reason `NoMatchingParent`, on HTTPRoute `uc-13-missing-listener/login`, within seconds | kgateway v2.5.2, Snellius 0.9.3, 2026-11-28 |
+| 14 | Listener conflict | A ListenerSet adds a listener with the same port and hostname as the Gateway's. Its second listener is fine. | `KGWUI-017` `listener-conflicted`, error, reason `HostnameConflict`, on ListenerSet `uc-14-listener-conflict/team`, within seconds | kgateway v2.5.2, Snellius 0.9.3, 2026-11-28 |
+| 15 | Policy target missing | A TrafficPolicy targets an HTTPRoute that does not exist (a typo). | `KGWUI-016` `policy-target-not-found`, error, reason `TargetNotFound`, on TrafficPolicy `uc-15-policy-target/checkout-timeout`, within seconds | kgateway v2.5.2, Snellius 0.9.3, 2026-11-28 |
+| 16 | Backend scaled to 0 | A route's Service has no ready Pods. | `KGWUI-023` `backend-no-ready-endpoints`, warning after 30 s, on Service `uc-16-scaled-to-zero/search` | kgateway v2.5.2, Snellius 0.9.3, 2026-11-28 |
+| 17 | Namespace not watched | A route in a namespace kgateway does not watch targets a Gateway. Needs `discoveryNamespaceSelectors`: see below. | `KGWUI-004` `namespace-not-watched`, warning, on HTTPRoute `uc-17-unwatched/reports`, within seconds | kgateway v2.5.2, Snellius 0.9.3, 2026-11-28 |
+| 18 | Proxy cannot start | The Gateway's GatewayParameters set a proxy image tag that does not exist. | `KGWUI-006` `proxy-not-ready`, error, on Gateway `uc-18-proxy-image/web`, within seconds | kgateway v2.5.2, Snellius 0.9.3, 2026-11-28 |
+| 20 | Team without access | Builds on 19: a team namespace without the access label attaches a route, and the listener refuses it. | `KGWUI-002` `condition-false`, error, reason `NotAllowedByListeners`, on HTTPRoute `uc-20-team-c/billing`, within seconds | kgateway v2.5.2, Snellius 0.9.3, 2026-11-28 |
 
 Scenario 18 pulls an image that does not exist, so its proxy Pod stays in `ImagePullBackOff`.
 
@@ -78,8 +78,8 @@ kgateway accepts these, and the Gateway still reports `Programmed=True`, but the
 
 | # | Name | What goes wrong | Expected finding | Verified |
 |---|---|---|---|---|
-| 21 | Route rejected by the proxy | A regex path passes kgateway's check but exceeds the proxy's regex size limit, so both proxies of this Gateway reject its route config. Only this Gateway is affected. | `KGWUI-001` `xds-rejected`, error, on Gateway `uc-21-route-nack/web` ("RouteConfiguration rejected on 2 streams"), within seconds | kgateway v2.5.1, 2026-11-20 |
-| 22 | Cluster rejected everywhere | A BackendConfigPolicy sets a cipher suite that does not exist, so the proxies reject the cluster. | `KGWUI-001` `xds-rejected`, error, on every Gateway of the install ("Cluster rejected on 1 stream" each), within seconds | kgateway v2.5.1, 2026-11-20 |
+| 21 | Route rejected by the proxy | A regex path passes kgateway's check but exceeds the proxy's regex size limit, so both proxies of this Gateway reject its route config. Only this Gateway is affected. | `KGWUI-001` `xds-rejected`, error, on Gateway `uc-21-route-nack/web` ("RouteConfiguration rejected on 2 streams"), within seconds | kgateway v2.5.2, Snellius 0.9.3, 2026-11-28 |
+| 22 | Cluster rejected everywhere | A BackendConfigPolicy sets a cipher suite that does not exist, so the proxies reject the cluster. | `KGWUI-001` `xds-rejected`, error, on every Gateway of the install ("Cluster rejected on 1 stream" each), within seconds | kgateway v2.5.2, Snellius 0.9.3, 2026-11-28 |
 
 **Deploy 22 on its own.** kgateway sends clusters to every proxy of the install, so every Gateway gets the rejection, including the demo's `infra/shared` and `team-a/team-a` and any other scenario's Gateway. `up all` leaves 22 out for that reason.
 
